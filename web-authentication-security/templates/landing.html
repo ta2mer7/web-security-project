@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block body_class %}landing-page{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content fade-in">
+
+        <span class="small-badge">
+            🔥 {{ t.title }}
+        </span>
+
+    <h1>
+        {{ t.hero_title }}
+    </h1>
+
+    <p>
+        {{ t.hero_desc }}
+    </p>
+    
+        <div class="hero-buttons">
+
+            <a href="/login" class="hero-btn primary-btn">
+                {{t.login}}
+            </a>
+
+            <a href="/register" class="hero-btn secondary-btn">
+                {{t.get_started}}
+            </a>
+
+        </div>
+
+<div class="live-stats">
+
+    <div class="live-card">
+        <h2 id="attacks">1250+</h2>
+        <span>{{t.blocked_attacks}}</span>
+    </div>
+
+    <div class="live-card">
+        <h2 id="usersLive">540+</h2>
+        <span>{{t.protected_users}}</span>
+    </div>
+
+    <div class="live-card">
+        <h2 id="threats">99%</h2>
+        <span>{{t.threat_detection}}</span>
+    </div>
+
+</div>
+
+
+    </div>
+
+</section>
+
+<script>
+
+function counter(id, target, speed)
+{
+    let count = 0;
+
+    const element = document.getElementById(id);
+
+    const timer = setInterval(() =>
+    {
+        count++;
+
+        element.innerText = count;
+
+        if(count >= target)
+        {
+            clearInterval(timer);
+        }
+
+    }, speed);
+}
+
+counter("attacks", 150, 15);
+counter("usersLive", 500, 8);
+counter("threats", 99, 20);
+</script>
+
+{% endblock %}

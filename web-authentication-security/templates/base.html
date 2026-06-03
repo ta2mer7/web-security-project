@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSec Platform</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+<!-- MATRIX -->
+<canvas id="matrix"></canvas>
+
+<!-- BACKGROUND -->
+<div class="cyber-bg"></div>
+
+<!-- GLOW -->
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<!-- LOADER -->
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<!-- ALERT -->
+<div id="alertBox"></div>
+
+<!-- HEADER -->
+<header class="main-header">
+
+    <div class="logo">
+        🔐 CyberSec
+    </div>
+
+<nav>
+
+    <!-- USER LOGGED -->
+
+    {% if session.get("user") %}
+
+        <a href="/home">
+            {{ t.home }}
+        </a>
+
+        <a href="/portfolio">
+            {{ t.portfolio }}
+        </a>
+
+        <a href="/upload">
+            {{ t.upload }}
+        </a>
+
+        <a href="/scan_url">
+            {{ t.scan }}
+        </a>
+
+        <a href="/dashboard">
+            {{ t.dashboard }}
+        </a>
+
+        {% if session.get("is_admin") %}
+
+            <a href="/admin">
+                {{ t.admin }}
+            </a>
+
+        {% endif %}
+
+        <a href="/logout">
+            {{ t.logout }}
+        </a>
+
+    <!-- GUEST -->
+
+    {% else %}
+
+        <a href="/">
+            {{ t.home }}
+        </a>
+
+        <a href="/login">
+            {{ t.login }}
+        </a>
+
+        <a href="/register">
+            {{ t.register }}
+        </a>
+
+    {% endif %}
+
+    <!-- LANGUAGE -->
+
+    <a href="/toggle_lang">
+
+        {% if lang == "en" %}
+            AR
+        {% else %}
+            EN
+        {% endif %}
+
+    </a>
+
+    <button onclick="toggleTheme()">
+    🌙 / ☀️
+    </button>
+
+</nav>
+</header>
+
+<!-- CONTENT -->
+
+<div class="page-content">
+
+    {% block content %}{% endblock %}
+
+</div>
+
+<div id="notification"></div>
+
+<script>
+
+function notify(msg){
+
+let box=document.getElementById("notification")
+
+box.innerHTML=msg
+
+box.style.display="block"
+
+setTimeout(()=>{
+
+box.style.display="none"
+
+},3000)
+}
+
+</script>
+
+<!-- MATRIX SCRIPT -->
+
+<script>
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters =
+"010101010101010101CYBERSECURITY0101010101";
+
+const array = letters.split("");
+
+const fontSize = 14;
+
+const columns = canvas.width / fontSize;
+
+const drops = [];
+
+for(let x = 0; x < columns; x++)
+{
+    drops[x] = 1;
+}
+
+function draw()
+{
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#00ffee";
+    ctx.font = fontSize + "px monospace";
+
+    for(let i = 0; i < drops.length; i++)
+    {
+        const text =
+        array[Math.floor(Math.random()*array.length)];
+
+        ctx.fillText(
+            text,
+            i*fontSize,
+            drops[i]*fontSize
+        );
+
+        if(
+            drops[i]*fontSize > canvas.height
+            &&
+            Math.random() > 0.975
+        )
+        {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw,33);
+
+</script>
+
+<!-- LOADER -->
+
+<script>
+
+window.addEventListener("load", function(){
+
+    const loader =
+    document.getElementById("loader");
+
+    loader.style.opacity = "0";
+
+    setTimeout(() => {
+
+        loader.style.display = "none";
+
+    },500);
+
+});
+
+</script>
+
+<!-- MAIN JS -->
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+<footer class="footer">
+
+    <p>
+        Developed by Tamer © 2026
+    </p>
+
+    <div class="footer-links">
+
+        <a href="https://github.com/ta2mer7"
+           target="_blank">
+
+           GitHub
+        </a>
+
+        <a href="https://linkedin.com/in/tamer7"
+           target="_blank">
+
+           LinkedIn
+        </a>
+
+        <a href="/portfolio">
+
+           Portfolio
+        </a>
+
+    </div>
+
+</footer>
+
+<script>
+
+function toggleTheme(){
+
+    document.body.classList.toggle("light-mode")
+
+    localStorage.setItem(
+
+        "theme",
+
+        document.body.classList.contains("light-mode")
+        ? "light"
+        : "dark"
+    )
+}
+
+window.onload = () => {
+
+    if(localStorage.getItem("theme") === "light"){
+
+        document.body.classList.add("light-mode")
+    }
+}
+
+</script>
+
+</body>
+</html>

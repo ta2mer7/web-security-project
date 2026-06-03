@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-content {{ 'ar' if lang == 'ar' else '' }}">
+
+    <!-- HEADER -->
+
+    <div class="admin-top fade-in">
+
+        <h1>
+            {{ "🛡️ لوحة مراقبة النظام" if lang == "ar" else "🛡️ System Monitoring Dashboard" }}
+        </h1>
+
+        <p>
+            {{ "مراقبة العمليات والسجلات الأمنية بشكل مباشر" if lang == "ar" else "Monitor security events and system activity in real time." }}
+        </p>
+
+    </div>
+
+
+    <a href="/export_logs" class="hero-btn primary-btn">
+
+Download Logs CSV
+
+</a>
+
+<a href="/delete_user/{{ log['id'] }}"
+class="delete-btn">
+
+Delete
+
+</a>
+    <!-- STATS -->
+
+    <div class="admin-stats fade-in">
+
+        <div class="admin-card">
+
+            <h2>{{ total_logs }}</h2>
+
+            <span>
+                {{ "إجمالي السجلات" if lang == "ar" else "Total Logs" }}
+            </span>
+
+        </div>
+
+        <div class="admin-card success">
+
+            <h2>
+                <h2>{{ success_logs }}</h2>
+            </h2>
+
+            <span>
+                {{ "النشاطات" if lang == "ar" else "Activities" }}
+            </span>
+
+        </div>
+
+        <div class="admin-card danger">
+
+            <h2>
+                <h2>{{ failed_logs }}</h2>
+            </h2>
+
+            <span>
+                {{ "المراقبة الأمنية" if lang == "ar" else "Security Monitoring" }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="chart-box fade-in admin-table-container">
+
+        <h2 class="admin-title">
+
+            {{ "🧾 سجلات النظام" if lang == "ar" else "🧾 System Logs" }}
+
+        </h2>
+
+        <div class="table-wrapper">
+
+            <table class="cyber-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            {{ "المستخدم" if lang == "ar" else "Username" }}
+                        </th>
+
+                        <th>
+                            {{ "الصلاحية" if lang == "ar" else "Role" }}
+                        </th>
+
+                        <th>
+                            {{ "النشاط" if lang == "ar" else "Action" }}
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for log in logs %}
+
+                    <tr>
+
+                        <td>
+
+                            {{ log['username'] if log['username'] else "Guest" }}
+
+                        </td>
+
+                        <td>
+
+                            {% if log['is_admin'] == 1 %}
+
+                                <span class="badge admin-badge">
+                                    Admin
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge user-badge">
+                                    User
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if 'success' in log['action']|lower %}
+
+                                <span class="success-text">
+
+                                    {{ log['action'] }}
+
+                                </span>
+
+                            {% elif 'failed' in log['action']|lower %}
+
+                                <span class="danger-text">
+
+                                    {{ log['action'] }}
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="normal-text">
+
+                                    {{ log['action'] }}
+
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="3" class="empty-logs">
+
+                            {{ "لا توجد سجلات حالياً" if lang == "ar" else "No logs available" }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

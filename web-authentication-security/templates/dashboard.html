@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard fade-in">
+
+    <h2>{{ t.dashboard }}</h2>
+
+    <div class="stats">
+
+        <div class="card">
+            <h2 id="usersCount">0</h2>
+            <p>{{ t.users }}</p>
+        </div>
+
+        <div class="card">
+            <h2 id="successCount">0</h2>
+            <p>{{ t.success_logins }}</p>
+        </div>
+
+        <div class="card">
+            <h2 id="failedCount">0</h2>
+            <p>{{ t.failed_logins }}</p>
+        </div>
+
+    </div>
+
+    <div class="chart-box fade-in">
+
+<h2>Live Threat Feed</h2>
+
+{% for t in threats %}
+
+<div class="log-item">
+
+<strong>{{ t["username"] }}</strong>
+
+- {{ t["action"] }}
+
+</div>
+
+<div class="threat-feed">
+
+<h3>🚨 Live Threat Feed</h3>
+
+{% for threat in threats %}
+
+<div class="threat-item">
+
+{{ threat['username'] }} :
+{{ threat['action'] }}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<canvas id="scanChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+fetch("/chart_data")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+new Chart(document.getElementById("scanChart"),{
+
+type:"doughnut",
+
+data:{
+
+labels:data.labels,
+
+datasets:[{
+
+data:data.values
+
+}]
+}
+
+})
+})
+
+</script>
+
+<script>
+
+function animateValue(id, end, speed)
+{
+    // إذا كانت القيمة القادمة 0 أو سالبة، ضعها مباشرة دون تشغيل العداد
+    if (end <= 0) {
+        document.getElementById(id).innerText = 0;
+        return;
+    }
+
+    let start = 0;
+    const element = document.getElementById(id);
+
+    const timer = setInterval(() =>
+    {
+        start++;
+        element.innerText = start;
+
+        if(start >= end)
+        {
+            clearInterval(timer);
+        }
+
+    }, speed);
+}
+
+// هنا نقوم بحقن قيم السيرفر داخل الـ JavaScript باستخدام الأقواس المزودجة الخاصة بالقوالب
+const users = Number("{{ users }}") || 0;
+const success = Number("{{ success }}") || 0;
+const failed = Number("{{ failed }}") || 0;
+
+// تشغيل الدالة بالقيم الحقيقية
+animateValue("usersCount", users, 20);
+animateValue("successCount", success, 15);
+animateValue("failedCount", failed, 30);
+
+</script>
+
+{% endblock %}

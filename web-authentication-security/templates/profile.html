@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard fade-in">
+
+<h1>Profile</h1>
+
+<div class="stats">
+
+<div class="card">
+<h2>{{ session["user"] }}</h2>
+<p>Username</p>
+</div>
+
+<div class="card">
+<h2>{{ scans }}</h2>
+<p>Total Scans</p>
+</div>
+
+<div class="card">
+<h2>{{ logins }}</h2>
+<p>Successful Logins</p>
+</div>
+
+<div class="device-box">
+
+{{ session["device"] }}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

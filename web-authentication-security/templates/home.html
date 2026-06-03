@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero fade-in">
+
+    <div class="hero-content">
+
+        <div class="small-badge">
+            🔥 Cybersecurity Portfolio {{ t.title }}
+        </div>
+
+        <h1>
+
+            {% if lang == "ar" %}
+
+                احمِ الأنظمة <br>
+                اكتشف التهديدات <br>
+                راقب كل شيء
+
+            {% else %}
+
+                Protect Systems <br>
+                Detect Threats <br>
+                Monitor Everything
+
+            {% endif %}
+
+        </h1>
+
+        <p>
+
+            {% if lang == "ar" %}
+
+                منصة أمن سيبراني متطورة لفحص الملفات،
+                تحليل الروابط المشبوهة،
+                مراقبة التهديدات،
+                وعرض الإحصائيات بشكل مباشر
+                من خلال لوحة تحكم حديثة.
+
+            {% else %}
+
+                Powerful cyber security platform designed for scanning files,
+                analyzing suspicious URLs, monitoring threats,
+                and visualizing live security statistics
+                through a modern futuristic dashboard.
+
+            {% endif %}
+
+        </p>
+
+        <div class="hero-buttons">
+
+            {% if user %}
+
+                <a href="/dashboard"
+                   class="hero-btn primary-btn">
+
+                    {% if lang == "ar" %}
+                        فتح لوحة التحكم
+                    {% else %}
+                        Open Dashboard
+                    {% endif %}
+
+                </a>
+
+                <a href="/upload"
+                   class="hero-btn secondary-btn">
+
+                    {% if lang == "ar" %}
+                        فحص الملفات
+                    {% else %}
+                        Scan Files
+                    {% endif %}
+
+                </a>
+
+            {% else %}
+
+                <a href="/register"
+                   class="hero-btn primary-btn">
+
+                    {% if lang == "ar" %}
+                        إنشاء حساب
+                    {% else %}
+                        Create Account
+                    {% endif %}
+
+                </a>
+
+                <a href="/login"
+                   class="hero-btn secondary-btn">
+
+                    {{ t.login }}
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- LIVE STATS -->
+
+        <div class="live-stats">
+
+            <div class="live-card">
+                <h2>150+</h2>
+
+                <p>
+
+                    {% if lang == "ar" %}
+                        عمليات فحص
+                    {% else %}
+                        Threat Scans
+                    {% endif %}
+
+                </p>
+            </div>
+
+            <div class="live-card">
+                <h2>99%</h2>
+
+                <p>
+
+                    {% if lang == "ar" %}
+                        دقة الاكتشاف
+                    {% else %}
+                        Detection Accuracy
+                    {% endif %}
+
+                </p>
+            </div>
+
+            <div class="live-card">
+                <h2>24/7</h2>
+
+                <p>
+
+                    {% if lang == "ar" %}
+                        مراقبة مستمرة
+                    {% else %}
+                        System Monitoring
+                    {% endif %}
+
+                </p>
+            </div>
+
+        </div>
+
+        <!-- ABOUT -->
+
+        <div class="about-box fade-in">
+
+            <h3>
+
+                {% if lang == "ar" %}
+                    معلومات المطور
+                {% else %}
+                    Developer
+                {% endif %}
+
+            </h3>
+
+            <p>
+
+                {% if lang == "ar" %}
+
+                    تم تطوير هذا المشروع بواسطة
+                    <strong>Tamer</strong>
+
+                {% else %}
+
+                    Developed by <strong>Tamer</strong>
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
